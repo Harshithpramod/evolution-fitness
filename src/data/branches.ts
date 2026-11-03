@@ -1,8 +1,7 @@
-import { img } from "./images";
+import { img, real } from "./images";
 
-// Addresses and opening hours come from the gym's public listings (FITPASS).
-// Trainer names, class slots and phone numbers are placeholders — replace
-// them with the real ones before going live.
+// Addresses, phone and opening hours come from the gym's Google Maps / FITPASS listings and Instagram.
+// Trainer names and class slots are placeholders — replace them with the real ones before going live.
 
 export type Trainer = { name: string; role: string; focus: string; years: number; image: string };
 export type Slot = { time: string; mon: string; tue: string; wed: string; thu: string; fri: string; sat: string; sun: string };
@@ -27,7 +26,7 @@ export type Branch = {
   trainers: Trainer[];
 };
 
-const PHONE = "+91 63643 54283";
+const PHONE = "+91 96112 90907";
 
 export const branches: Branch[] = [
   {
@@ -37,12 +36,12 @@ export const branches: Branch[] = [
     area: "KS Layout · 2nd Stage",
     short: "KSL",
     address: "#1833, 3rd & 4th Floor, 14th Cross Rd, 2nd Stage, Kumaraswamy Layout, Bengaluru",
-    hours: { weekdays: "05:00 – 22:00", sunday: "Open · reduced slots" },
+    hours: { weekdays: "05:00 – 23:00", sunday: "Open · reduced slots" },
     phone: PHONE,
     mapQuery: "Evolution Fitness, 14th Cross Rd, Kumaraswamy Layout 2nd Stage, Bengaluru",
     floors: "Two floors",
-    image: img.gymDark,
-    gallery: [img.gymDark, img.dumbbellRack, img.chalkBar, img.padWork],
+    image: real.kslStrength,
+    gallery: [real.kslMainFloor, real.kslCardioWall, real.kslGroupClass, real.kslCardioRow],
     blurb:
       "The flagship. Two floors split between a free-weight floor with platforms and a functional box for CrossFit and fight training.",
     services: ["crossfit", "bodybuilding-strength", "muay-thai", "fat-loss", "fit-at-40"],
@@ -73,8 +72,8 @@ export const branches: Branch[] = [
     phone: PHONE,
     mapQuery: "Evolution Fitness, J.C. Industrial Estate, Kanakapura Road, Yelachenahalli, Bengaluru",
     floors: "One open floor",
-    image: img.gymMachines,
-    gallery: [img.gymMachines, img.kettlebell, img.battleRopes, img.squatBw],
+    image: real.knrBuilding,
+    gallery: [real.knrFloor, real.knrBuilding, img.kettlebell, img.battleRopes],
     blurb:
       "A metro-side box built around conditioning. Rowers, sleds and an open rig — the place for early CrossFit and late-evening strength.",
     services: ["crossfit", "bodybuilding-strength", "fat-loss", "fit-at-40"],

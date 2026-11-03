@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { branches } from "../data/branches";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { socials } from "../data/site";
 import { ContactForm } from "./Enquiry";
-import { IconFacebook, IconInstagram, IconPhone, IconPin, IconWhatsApp } from "./icons";
+import { IconFacebook, IconInstagram, IconPhone, IconPin, IconWhatsApp, IconYouTube } from "./icons";
+import FloatContact from "./FloatContact";
 import { Logo, Reveal } from "./ui";
 
 const phone = branches[0].phone;
@@ -27,7 +28,7 @@ export default function Footer() {
       <section className="section" id="contact">
         <div className="wrap contact">
           <Reveal className="photo">
-            <img src={img.gymSquatRacks} alt="Squat racks on the Evolution Fitness floor" loading="lazy" />
+            <img src={real.kslMainFloor} alt="Functional training area at Evolution Fitness" loading="lazy" />
           </Reveal>
           <div style={{ display: "grid", gap: 22, alignContent: "center" }}>
             <div>
@@ -57,6 +58,11 @@ export default function Footer() {
               {socials.instagram && (
                 <a className="social" href={socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
                   <IconInstagram />
+                </a>
+              )}
+              {socials.youtube && (
+                <a className="social" href={socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+                  <IconYouTube />
                 </a>
               )}
               <a className="social" href={wa} target="_blank" rel="noreferrer" aria-label="WhatsApp">
@@ -109,12 +115,7 @@ export default function Footer() {
         <div className="footer-bottom">© {new Date().getFullYear()} Evolution Fitness. All Rights Reserved.</div>
       </footer>
 
-      <a className="wa-float" href={wa} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
-        <span>Chat with us</span>
-        <i>
-          <IconWhatsApp />
-        </i>
-      </a>
+      <FloatContact />
     </>
   );
 }

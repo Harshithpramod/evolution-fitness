@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import PageIntro from "../components/PageIntro";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { Arrow, Reveal, SplitLines } from "../components/ui";
 import { getPost, posts } from "../data/site";
 import NotFound from "./NotFound";
@@ -17,7 +17,7 @@ export function BlogIndex() {
         crumb="Blog"
         eyebrow="Journal"
         lines={["Our Blog"]}
-        image={img.plateFloor}
+        image={real.kslStrength}
         lede="Training, nutrition and the science behind our programs — written by our coaches."
       />
       <section className="section" style={{ paddingTop: 40 }}>

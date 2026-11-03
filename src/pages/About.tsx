@@ -3,7 +3,7 @@ import HScroll from "../components/HScroll";
 import PageIntro from "../components/PageIntro";
 import { Arrow, CountUp, Reveal } from "../components/ui";
 import { branches } from "../data/branches";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { services } from "../data/services";
 import { values } from "../data/site";
 
@@ -16,7 +16,7 @@ export default function About() {
         crumb="About Us"
         eyebrow="About Evolution Fitness"
         lines={["About Evolution Fitness"]}
-        image={img.gymWarehouse}
+        image={real.kslCommunity}
         lede="Evolution Fitness is a coached gym in south Bengaluru, with branches in Kumaraswamy Layout and on Kanakapura Road. Strength, CrossFit, Muay Thai and programs for every age — run by coaches, not salespeople."
       />
 
@@ -24,7 +24,7 @@ export default function About() {
         <div className="wrap feature-split">
           <Reveal>
             <div className="feature-img">
-              <img src={img.coachAssist} alt="Coach guiding a member through an exercise" />
+              <img src={real.kslGroupClass} alt="Group class at Evolution Fitness" />
             </div>
           </Reveal>
           <div style={{ display: "grid", gap: 24, alignContent: "start" }}>

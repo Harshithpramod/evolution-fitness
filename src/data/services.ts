@@ -1,4 +1,4 @@
-import { img } from "./images";
+import { img, real } from "./images";
 
 export type Exercise = {
   name: string;
@@ -148,8 +148,8 @@ export const services: Service[] = [
     name: "Fat Loss",
     short: "Fat Loss",
     tagline: "Measured, not guessed.",
-    image: img.groupClass,
-    gallery: [img.matClass, img.highKnee, img.bands],
+    image: real.kslGroupClass,
+    gallery: [real.kslCardioRow, img.highKnee, img.bands],
     summary:
       "Coached training plus a simple nutrition system. We track body composition, not just the scale — and we start with your numbers.",
     intro: [
@@ -254,8 +254,8 @@ export const services: Service[] = [
     name: "Bodybuilding & Strength",
     short: "Strength",
     tagline: "Progressive overload. Every week.",
-    image: img.backMuscles,
-    gallery: [img.chalkBar, img.squatBack, img.dumbbellCurl],
+    image: real.kslStrength,
+    gallery: [real.kslMainFloor, img.squatBack, img.dumbbellCurl],
     summary:
       "Hypertrophy and strength programming on the platform and in the free-weight zone — splits, compound lifts, tracked loads.",
     intro: [

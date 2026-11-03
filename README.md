@@ -27,8 +27,8 @@ a higher-resolution version (400px+ wide) will look sharper on retina screens.
 | BMI cut-offs & references | `src/components/BMICalculator.tsx`, `bmiReferences` in `services.ts` |
 | Colours & fonts | top of `src/styles.css` |
 
-Branch addresses and opening hours come from public listings. Trainer names, class times, the phone number, plan
-prices (shown as "Price on enquiry" until set), the offers and the Google rating (4.8 / 770+) are **placeholders** or
+Branch addresses, phone, hours, photos (`public/photos`) and reviews come from the gym's Google Maps, FITPASS and Instagram listings. Trainer names, class times, plan
+prices (shown as "Price on enquiry" until set), and the offers are **placeholders** or
 unverified, so replace them before going live.
 
 ## Routes

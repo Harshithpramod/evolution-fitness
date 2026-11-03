@@ -1,15 +1,50 @@
-import { img } from "./images";
+import { img, real } from "./images";
 
 // Social profiles: leave a url empty to hide that icon.
 export const socials = {
+  instagram: "https://www.instagram.com/evolutionfitness19/",
+  youtube: "https://www.youtube.com/@evolutionfitness19",
   facebook: "https://www.facebook.com/evolutionfitness19/",
-  instagram: "",
 };
 
-// Member reviews shown on the home page. Add real Google reviews here (name, text, role);
-// the section shows only the Google rating until this list has entries.
-export const reviews: { name: string; role: string; text: string }[] = [];
-export const googleRating = { score: 4.8, count: "770+", url: "https://www.google.com/maps/search/?api=1&query=Evolution+Fitness+Kumaraswamy+Layout+Bengaluru" };
+// Real Google reviews of Evolution Fitness, KS Layout (Google Maps, 2026).
+export const reviews: { name: string; role: string; stars: number; text: string }[] = [
+  {
+    name: "Tejaswini S",
+    role: "Google review · KS Layout",
+    stars: 5,
+    text: "I've had a great experience at Evolution Fitness. The gym has a very positive and motivating environment, along with all the required equipment for a complete workout. A special mention to my trainer, Abhishek. He has excellent knowledge of fitness and the science behind it, understands individual needs and designs workouts accordingly. He closely monitors everything from diet to performance which really makes a difference. Highly recommend this gym to anyone looking for a supportive environment and knowledgeable trainers.",
+  },
+  {
+    name: "Ranjitha Shekar",
+    role: "Google review · KS Layout",
+    stars: 5,
+    text: "I had a great experience training with my gym trainer Mr. Anand. He is very knowledgeable, professional and supportive. He explains each exercise clearly and makes sure that the correct technique and posture are maintained to avoid injuries. I have seen a noticeable improvement in my strength, fitness and overall confidence since training with him.",
+  },
+  {
+    name: "Gowtham Lucky",
+    role: "Google review · Local Guide",
+    stars: 5,
+    text: "Joined Evolution Fitness recently and had a great experience. The gym is well-maintained with all equipment. The trainer Ganesh is a genuinely good guy, very friendly and helps you with correct form and proper guidance. Makes working out actually enjoyable!",
+  },
+  {
+    name: "R Deepashree",
+    role: "Google review · KS Layout",
+    stars: 5,
+    text: "Amazing gym! Well-maintained machines, good hygiene, and a motivating environment. The trainers are knowledgeable and guide you properly. Highly recommended for beginners and regulars alike 💪",
+  },
+  {
+    name: "Hunter",
+    role: "Google review · KS Layout",
+    stars: 5,
+    text: "It's a nice gym to go to, very clean and they have good trainers, especially Ganesh bhaiya (Chandu). He's very supportive and will help anyone. It's been a week I'm going and I can see the changes in my lifestyle already.",
+  },
+];
+export const googleRating = {
+  score: 4.8,
+  count: "780+",
+  url: "https://www.google.com/maps/place/EVOLUTION+FITNESS/@12.9059806,77.5584138,17z/data=!4m6!3m5!1s0x3bae3f21b4e9df41:0x1c5ed32ddf6231dd!8m2!3d12.9059806!4d77.5584138!16s%2Fg%2F11h5w8q447",
+};
 
 // Content for About, Membership, Offers, Blog and Gallery.
 // Plan prices and offers are PLACEHOLDERS: set `price` to show a price, or leave it null to show "Enquire".
@@ -55,7 +90,7 @@ export const posts: Post[] = [
     date: "2026-10-12",
     read: "4 min",
     tag: "Fat loss",
-    image: img.groupClass,
+    image: real.kslGroupClass,
     excerpt: "A BMI of 24 is 'normal' by global standards — but not for most of us. Here's why, and what to measure instead.",
     body: [
       { p: "The WHO's global BMI ranges call 18.5–24.9 healthy. But research on Asian populations found that South Asians carry more body fat and develop diabetes and heart disease at lower BMIs than Europeans." },
@@ -114,23 +149,15 @@ export const posts: Post[] = [
 
 export const getPost = (slug?: string) => posts.find((p) => p.slug === slug);
 
-export type Photo = { src: string; cat: "KS Layout" | "Kanakapura" | "Training" | "Muay Thai"; caption: string };
+export type Photo = { src: string; cat: "KS Layout" | "Kanakapura" | "Classes & Community"; caption: string };
 
 export const gallery: Photo[] = [
-  { src: img.gymDark, cat: "KS Layout", caption: "KS Layout — main floor" },
-  { src: img.dumbbellRack, cat: "KS Layout", caption: "Dumbbell rack" },
-  { src: img.gymMachines, cat: "Kanakapura", caption: "Kanakapura Road — machine zone" },
-  { src: img.kettlebell, cat: "Training", caption: "Kettlebell work" },
-  { src: img.padWork, cat: "Muay Thai", caption: "Pad rounds" },
-  { src: img.squatBw, cat: "Training", caption: "Squat day" },
-  { src: img.battleRopes, cat: "Kanakapura", caption: "Conditioning" },
-  { src: img.fighter, cat: "Muay Thai", caption: "Fight prep" },
-  { src: img.chalkBar, cat: "KS Layout", caption: "Platform" },
-  { src: img.pullUp, cat: "Training", caption: "Pull-ups" },
-  { src: img.punch, cat: "Muay Thai", caption: "Bag work" },
-  { src: img.gymRacks, cat: "Kanakapura", caption: "Racks" },
-  { src: img.overheadPress, cat: "Training", caption: "Overhead press" },
-  { src: img.glovesRed, cat: "Muay Thai", caption: "Gloves up" },
-  { src: img.backMuscles, cat: "Training", caption: "Back day" },
-  { src: img.gymBright, cat: "Kanakapura", caption: "Cardio deck" },
+  { src: real.kslStrength, cat: "KS Layout", caption: "KS Layout — strength floor" },
+  { src: real.kslCardioWall, cat: "KS Layout", caption: "KS Layout — cardio zone" },
+  { src: real.knrBuilding, cat: "Kanakapura", caption: "Kanakapura Road branch, next to Yelachenahalli Metro" },
+  { src: real.kslGroupClass, cat: "Classes & Community", caption: "Group class on the mats" },
+  { src: real.kslCardioRow, cat: "KS Layout", caption: "Treadmills & bikes" },
+  { src: real.knrFloor, cat: "Kanakapura", caption: "Kanakapura Road — training floor" },
+  { src: real.kslCommunity, cat: "Classes & Community", caption: "The Evolution community" },
+  { src: real.kslMainFloor, cat: "KS Layout", caption: "KS Layout — functional area" },
 ];

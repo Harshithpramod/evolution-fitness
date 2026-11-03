@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { Reveal, SplitLines } from "./ui";
 
 /** Photo banner with centred title and breadcrumb, used at the top of inner pages. */
@@ -8,7 +8,7 @@ export default function PageIntro({
   eyebrow,
   lines,
   lede,
-  image = img.gymFloor,
+  image = real.kslCardioRow,
 }: {
   crumb: string;
   eyebrow: string;

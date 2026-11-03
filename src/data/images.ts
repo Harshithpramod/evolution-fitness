@@ -3,6 +3,18 @@
 const u = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
+// Real photos of Evolution Fitness (from the gym's Google Maps and FITPASS listings), stored in /public/photos.
+export const real = {
+  kslStrength: "/photos/ksl-strength-floor.jpg",
+  kslCardioWall: "/photos/ksl-cardio-wall.jpg",
+  kslCardioRow: "/photos/ksl-cardio-row.jpg",
+  kslGroupClass: "/photos/ksl-group-class.jpg",
+  kslCommunity: "/photos/ksl-community.jpg",
+  kslMainFloor: "/photos/ksl-main-floor.jpg",
+  knrFloor: "/photos/knr-floor.jpg",
+  knrBuilding: "/photos/knr-building.jpg",
+};
+
 export const img = {
   heroLifter: u("1605296867304-46d5465a13f1", 2000),
   dumbbellRack: u("1534438327276-14e5300c3a48"),

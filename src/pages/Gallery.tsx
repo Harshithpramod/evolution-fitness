@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import PageIntro from "../components/PageIntro";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { Arrow, ease } from "../components/ui";
 import { gallery } from "../data/site";
 
-const cats = ["All", "KS Layout", "Kanakapura", "Training", "Muay Thai"] as const;
+const cats = ["All", "KS Layout", "Kanakapura", "Classes & Community"] as const;
 
 export default function Gallery() {
   const [cat, setCat] = useState<(typeof cats)[number]>("All");
@@ -35,7 +35,7 @@ export default function Gallery() {
         crumb="Gallery"
         eyebrow="Gallery"
         lines={["Gallery"]}
-        image={img.gymRedLights}
+        image={real.kslMainFloor}
         lede="Both branches, our programs and the people who train with us."
       />
       <section className="section" style={{ paddingTop: 40 }}>

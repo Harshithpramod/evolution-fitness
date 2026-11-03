@@ -4,7 +4,7 @@ import PageIntro from "../components/PageIntro";
 import { Arrow, Reveal } from "../components/ui";
 import { services } from "../data/services";
 import { extraServices } from "../data/site";
-import { img } from "../data/images";
+import { real } from "../data/images";
 
 export default function Membership() {
   return (
@@ -13,7 +13,7 @@ export default function Membership() {
         crumb="Membership & Services"
         eyebrow="Membership & Services"
         lines={["Membership & Services"]}
-        image={img.gymMachines}
+        image={real.kslCardioRow}
         lede="Every membership includes the full gym floor at your home branch, a day-one assessment and coaches on the floor. Longer plans add programs, nutrition and personal training."
       />
 

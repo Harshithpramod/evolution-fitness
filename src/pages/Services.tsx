@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import PageIntro from "../components/PageIntro";
 import { Arrow, Reveal } from "../components/ui";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { services } from "../data/services";
 
 export default function ServicesPage() {
@@ -12,7 +12,7 @@ export default function ServicesPage() {
         eyebrow="Our Fitness Programs"
         lines={["Training Programs"]}
         lede="Five coached programs across both branches. Open one for the full breakdown — what it is, who it's for, a sample week and every movement we teach."
-        image={img.gymSquatRacks}
+        image={real.kslCardioWall}
       />
       <section className="section">
         <div className="wrap svc-cards">

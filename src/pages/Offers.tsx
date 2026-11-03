@@ -1,6 +1,6 @@
 import { openEnquiry } from "../components/Enquiry";
 import PageIntro from "../components/PageIntro";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { Arrow, Reveal } from "../components/ui";
 import { offers } from "../data/site";
 
@@ -11,7 +11,7 @@ export default function Offers() {
         crumb="Offers"
         eyebrow="Current offers"
         lines={["Offers"]}
-        image={img.gymBright}
+        image={real.kslCardioWall}
         lede="Running offers across both branches. Terms vary by branch — send an enquiry and we'll confirm what applies to you."
       />
       <section className="section" style={{ paddingTop: 40 }}>

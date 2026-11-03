@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import BMICalculator from "../components/BMICalculator";
 import { openEnquiry } from "../components/Enquiry";
 import PlanCards from "../components/PlanCards";
+import Reviews from "../components/Reviews";
 import {
   IconApple,
   IconCalendar,
@@ -19,9 +20,9 @@ import {
 } from "../components/icons";
 import { Arrow, CountUp, Reveal, SplitLines, ease } from "../components/ui";
 import { branches } from "../data/branches";
-import { img } from "../data/images";
+import { real } from "../data/images";
 import { services } from "../data/services";
-import { gallery, googleRating, reviews } from "../data/site";
+import { gallery, googleRating } from "../data/site";
 
 const features = [
   { icon: <IconDumbbell />, t: "Premium Equipment", d: "Free weights, platforms, racks, rigs and cardio machines across two well-kept training floors." },
@@ -62,8 +63,8 @@ export default function Home() {
       <section className="hero" ref={hero}>
         <motion.div className="hero-media" style={{ y: imgY }}>
           <motion.img
-            src={img.gymWarehouse}
-            alt="Evolution Fitness training floor"
+            src={real.kslStrength}
+            alt="Evolution Fitness KS Layout training floor"
             initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}
             transition={{ duration: 2, ease }}
@@ -138,7 +139,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.15}>
             <div className="about-img">
-              <img src={img.benchSpot} alt="Coach spotting a member on the bench press" loading="lazy" />
+              <img src={real.kslCardioWall} alt="Cardio zone at Evolution Fitness, KS Layout" loading="lazy" />
               <div className="badge">
                 <strong>5 AM</strong>
                 <span>Doors open, Mon–Sat</span>
@@ -150,7 +151,7 @@ export default function Home() {
 
       {/* ---------- STATS ---------- */}
       <section className="stats-band" ref={band}>
-        <motion.img src={img.gymMachines} alt="" style={{ y: bandY, scale: 1.2 }} />
+        <motion.img src={real.kslCardioRow} alt="" style={{ y: bandY, scale: 1.2 }} />
         <div className="wrap">
           <div className="stats">
             {[
@@ -264,7 +265,7 @@ export default function Home() {
       {/* ---------- MEMBERSHIP BANNER + PRICING ---------- */}
       <section className="banner center">
         <div className="bg">
-          <img src={img.gymFloor} alt="" loading="lazy" />
+          <img src={real.kslCardioWall} alt="" loading="lazy" />
         </div>
         <div className="wrap inner">
           <span className="eyebrow">Join Our Fitness Community</span>
@@ -337,45 +338,12 @@ export default function Home() {
       </section>
 
       {/* ---------- REVIEWS ---------- */}
-      <section className="section alt">
-        <div className="wrap reviews">
-          <Reveal className="photo">
-            <img src={img.gymRacks} alt="Evolution Fitness strength area" loading="lazy" />
-          </Reveal>
-          <div style={{ display: "grid", gap: 24 }}>
-            <div>
-              <span className="eyebrow">Testimonials</span>
-              <h2 className="h-lg" style={{ marginTop: 10 }}>
-                What Our Members Say
-              </h2>
-            </div>
-            <div className="rating">
-              <strong>{googleRating.score}</strong>
-              <div>
-                <div className="stars">★★★★★</div>
-                <span className="muted">Based on {googleRating.count} Google reviews</span>
-              </div>
-            </div>
-            {reviews.slice(0, 2).map((r) => (
-              <div className="quote" key={r.name}>
-                <p>“{r.text}”</p>
-                <div className="who">
-                  <strong>{r.name}</strong>
-                  <span>{r.role}</span>
-                </div>
-              </div>
-            ))}
-            <a className="btn btn-primary" href={googleRating.url} target="_blank" rel="noreferrer" style={{ justifySelf: "start" }}>
-              Read Reviews on Google
-            </a>
-          </div>
-        </div>
-      </section>
+      <Reviews />
 
       {/* ---------- CTA BANNER ---------- */}
       <section className="banner left" ref={cta}>
         <motion.div className="bg" style={{ y: ctaY }}>
-          <img src={img.gymRedLights} alt="" loading="lazy" />
+          <img src={real.kslStrength} alt="" loading="lazy" />
         </motion.div>
         <div className="wrap">
           <div className="inner">

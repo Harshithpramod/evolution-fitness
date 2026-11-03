@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { branches } from "../data/branches";
 import { socials } from "../data/site";
 import { openEnquiry } from "./Enquiry";
-import { IconFacebook, IconInstagram } from "./icons";
+import { IconInstagram, IconYouTube } from "./icons";
 import { Logo, ease } from "./ui";
 
 // Same items and order as the gym's current site menu.
@@ -84,14 +84,14 @@ export default function Nav() {
           </nav>
 
           <div className="nav-actions">
-            {socials.facebook && (
-              <a className="social" href={socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
-                <IconFacebook />
+            {socials.instagram && (
+              <a className="social" href={socials.instagram} target="_blank" rel="noreferrer" aria-label="Evolution Fitness on Instagram">
+                <IconInstagram />
               </a>
             )}
-            {socials.instagram && (
-              <a className="social" href={socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
-                <IconInstagram />
+            {socials.youtube && (
+              <a className="social" href={socials.youtube} target="_blank" rel="noreferrer" aria-label="Evolution Fitness on YouTube">
+                <IconYouTube />
               </a>
             )}
             <button className="btn-enquire" onClick={() => openEnquiry()}>
@@ -136,6 +136,18 @@ export default function Nav() {
             >
               Enquire Now
             </button>
+            <div className="socials" style={{ display: "flex", gap: 8, marginTop: 16 }}>
+              {socials.instagram && (
+                <a className="social" href={socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" style={{ padding: 0, border: 0 }}>
+                  <IconInstagram />
+                </a>
+              )}
+              {socials.youtube && (
+                <a className="social" href={socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" style={{ padding: 0, border: 0 }}>
+                  <IconYouTube />
+                </a>
+              )}
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
