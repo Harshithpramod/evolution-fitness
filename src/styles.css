@@ -3405,3 +3405,26 @@ input[type="range"]::-moz-range-thumb {
   padding: 0;
   border: 0;
 }
+
+/* header: keep the logo at full size and tighten the menu on mid-size screens */
+.nav-inner > a {
+  flex: none;
+}
+
+@media (min-width: 1180px) and (max-width: 1360px) {
+  .nav-link {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .nav-actions .social {
+    width: 34px;
+    height: 34px;
+  }
+  .nav-actions .btn-enquire {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+}
