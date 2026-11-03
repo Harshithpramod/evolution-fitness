@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import HScroll from "../components/HScroll";
 import { Arrow, Reveal, SplitLines, fitTitle, todayKey } from "../components/ui";
-import { branches, getBranch, type Slot } from "../data/branches";
+import { branches, getBranch, mapDirections, mapEmbed, type Slot } from "../data/branches";
 import { getService } from "../data/services";
 import NotFound from "./NotFound";
 
@@ -26,8 +26,8 @@ export default function BranchPage() {
   );
   const svc = branch.services.map((s) => getService(s)!).filter(Boolean);
   const others = branches.filter((b) => b.slug !== branch.slug);
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(branch.mapQuery)}&output=embed`;
-  const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(branch.mapQuery)}`;
+  const mapSrc = mapEmbed(branch);
+  const dirUrl = mapDirections(branch);
 
   const cell = (slot: Slot, d: (typeof days)[number]) => {
     const c = slot[d];

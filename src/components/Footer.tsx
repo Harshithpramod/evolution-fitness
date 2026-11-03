@@ -1,119 +1,114 @@
 import { Link } from "react-router-dom";
-import { branches } from "../data/branches";
-import { real } from "../data/images";
-import { socials } from "../data/site";
-import { ContactForm } from "./Enquiry";
-import { IconFacebook, IconInstagram, IconPhone, IconPin, IconWhatsApp, IconYouTube } from "./icons";
+import { branches, mapEmbed } from "../data/branches";
+import { email, socials } from "../data/site";
 import FloatContact from "./FloatContact";
-import { Logo, Reveal } from "./ui";
+import { openEnquiry } from "./Enquiry";
+import { IconFacebook, IconInstagram, IconLinkedIn, IconMail, IconPhone, IconPinterest, IconX, IconYouTube } from "./icons";
+import { Logo } from "./ui";
 
 const phone = branches[0].phone;
 const tel = `tel:${phone.replace(/\s/g, "")}`;
-const wa = `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hi Evolution Fitness, I'd like to know more.")}`;
 
-const quick = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/services", label: "Training" },
-  { to: "/membership", label: "Membership & Services" },
-  { to: "/offers", label: "Offers" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/blog", label: "Blog" },
-];
+// Same social set as the original site (plus YouTube), shown in the footer and the fixed side bar.
+const socialLinks = [
+  { href: socials.facebook, label: "Facebook", icon: <IconFacebook />, color: "#1877f2" },
+  { href: socials.twitter, label: "X (Twitter)", icon: <IconX />, color: "#000000" },
+  { href: socials.instagram, label: "Instagram", icon: <IconInstagram />, color: "#e1306c" },
+  { href: socials.youtube, label: "YouTube", icon: <IconYouTube />, color: "#ff0000" },
+  { href: socials.linkedin, label: "LinkedIn", icon: <IconLinkedIn />, color: "#0a66c2" },
+  { href: socials.pinterest, label: "Pinterest", icon: <IconPinterest />, color: "#e60023" },
+].filter((s) => s.href);
 
 export default function Footer() {
   return (
     <>
-      {/* Get in touch (on every page, above the footer) */}
-      <section className="section" id="contact">
-        <div className="wrap contact">
-          <Reveal className="photo">
-            <img src={real.kslMainFloor} alt="Functional training area at Evolution Fitness" loading="lazy" />
-          </Reveal>
-          <div style={{ display: "grid", gap: 22, alignContent: "center" }}>
-            <div>
-              <span className="eyebrow">Contact Us</span>
-              <h2 className="h-lg" style={{ marginTop: 8 }}>
-                Get in Touch With Us
-              </h2>
-            </div>
-            <ContactForm />
-          </div>
-        </div>
-      </section>
-
-      <footer className="footer">
-        <div className="wrap footer-grid">
-          <div>
-            <Logo />
-            <p className="muted" style={{ marginTop: 18, fontSize: 15, maxWidth: "34ch" }}>
-              Coached strength, CrossFit, Muay Thai and fitness programs for every age, at two branches in south Bengaluru.
-            </p>
-            <div className="socials">
-              {socials.facebook && (
-                <a className="social" href={socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
-                  <IconFacebook />
-                </a>
-              )}
-              {socials.instagram && (
-                <a className="social" href={socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
-                  <IconInstagram />
-                </a>
-              )}
-              {socials.youtube && (
-                <a className="social" href={socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
-                  <IconYouTube />
-                </a>
-              )}
-              <a className="social" href={wa} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-                <IconWhatsApp />
-              </a>
-            </div>
-          </div>
-          <div>
-            <h4>Quick Links</h4>
-            <ul className="links">
-              {quick.map((q) => (
-                <li key={q.to}>
-                  <Link to={q.to}>{q.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4>Contact Us</h4>
-            <ul className="info-list">
+      <footer className="ef-footer">
+        <div className="ef-container">
+          <div className="ef-footer-top">
+            <ul className="ef-sitemap">
               <li>
-                <IconPhone />
-                <a href={tel}>{phone}</a>
+                <Link to="/">Home</Link>
               </li>
-              {branches.map((b) => (
-                <li key={b.slug}>
-                  <IconPin />
-                  <span>
-                    <Link to={`/branches/${b.slug}`} style={{ color: "var(--text)", fontWeight: 600 }}>
-                      {b.navLabel}
-                    </Link>
-                    <br />
-                    {b.address}
-                  </span>
+              <li>
+                <Link to="/about">About us</Link>
+              </li>
+              <li>
+                <button onClick={() => openEnquiry()}>Contact us</button>
+              </li>
+              <li>
+                <Link to="/privacy-policy">Privacy Policy</Link>
+              </li>
+              <li>
+                <Link to="/terms-and-conditions">Terms and Conditions</Link>
+              </li>
+            </ul>
+            <ul className="ef-share">
+              {socialLinks.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} style={{ background: s.color }}>
+                    {s.icon}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
-          <div>
-            <h4>Map Location</h4>
-            <iframe
-              className="map"
-              title="Map of Evolution Fitness, KS Layout"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(branches[0].mapQuery)}&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+
+          <div className="ef-footer-middle">
+            <div className="ef-footer-about">
+              <Link to="/" aria-label="Evolution Fitness home">
+                <Logo />
+              </Link>
+              <p>
+                <strong>Evolution Fitness</strong> — a coached gym with branches in Kumaraswamy Layout and on Kanakapura Road
+                (Yelachenahalli), Bengaluru. Strength, CrossFit, Muay Thai, fat loss and Fit at 40 programs, open from 5 AM.
+              </p>
+            </div>
+            <div className="ef-footer-contact">
+              <h6>Contact Details</h6>
+              <p>
+                <IconMail /> Mail : <a href={`mailto:${email}`}>{email}</a>
+              </p>
+              <p>
+                <IconPhone /> Phone : <a href={tel}>{phone}</a>
+              </p>
+              {branches.map((b) => (
+                <p key={b.slug} className="ef-footer-addr">
+                  <Link to={`/branches/${b.slug}`}>{b.navLabel}</Link>
+                  <br />
+                  {b.address}
+                </p>
+              ))}
+            </div>
+            <div className="ef-footer-sub">
+              <h6>For Training Program</h6>
+              <p>
+                <button className="ef-contact-now" onClick={() => openEnquiry()}>
+                  Contact Now
+                </button>{" "}
+                Our team will get in touch with you
+              </p>
+              <iframe
+                className="ef-footer-map"
+                title="Map of Evolution Fitness, KS Layout"
+                src={mapEmbed(branches[0])}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
+
+          <div className="ef-footer-bottom">© {new Date().getFullYear()} Evolution Fitness. All Rights Reserved.</div>
         </div>
-        <div className="footer-bottom">© {new Date().getFullYear()} Evolution Fitness. All Rights Reserved.</div>
       </footer>
+
+      {/* fixed social bar on the right edge, like the original */}
+      <div className="ef-icon-bar" aria-label="Social links">
+        {socialLinks.map((s) => (
+          <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} style={{ background: s.color }}>
+            {s.icon}
+          </a>
+        ))}
+      </div>
 
       <FloatContact />
     </>

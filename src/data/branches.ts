@@ -16,6 +16,7 @@ export type Branch = {
   hours: { weekdays: string; sunday: string };
   phone: string;
   mapQuery: string;
+  coords: string; // lat,lng of the gym's Google Maps pin
   floors: string;
   image: string;
   gallery: string[];
@@ -39,6 +40,7 @@ export const branches: Branch[] = [
     hours: { weekdays: "05:00 – 23:00", sunday: "Open · reduced slots" },
     phone: PHONE,
     mapQuery: "Evolution Fitness, 14th Cross Rd, Kumaraswamy Layout 2nd Stage, Bengaluru",
+    coords: "12.9059806,77.5584138",
     floors: "Two floors",
     image: real.kslStrength,
     gallery: [real.kslMainFloor, real.kslCardioWall, real.kslGroupClass, real.kslCardioRow],
@@ -71,6 +73,7 @@ export const branches: Branch[] = [
     hours: { weekdays: "05:00 – 22:30", sunday: "Open · reduced slots" },
     phone: PHONE,
     mapQuery: "Evolution Fitness, J.C. Industrial Estate, Kanakapura Road, Yelachenahalli, Bengaluru",
+    coords: "12.8941615,77.5679087",
     floors: "One open floor",
     image: real.knrBuilding,
     gallery: [real.knrFloor, real.knrBuilding, img.kettlebell, img.battleRopes],
@@ -92,5 +95,8 @@ export const branches: Branch[] = [
     ],
   },
 ];
+
+export const mapEmbed = (b: Branch) => `https://maps.google.com/maps?q=${b.coords}&z=17&output=embed`;
+export const mapDirections = (b: Branch) => `https://www.google.com/maps/dir/?api=1&destination=${b.coords}`;
 
 export const getBranch = (slug?: string) => branches.find((b) => b.slug === slug);

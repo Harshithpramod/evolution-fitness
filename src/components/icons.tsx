@@ -94,6 +94,64 @@ export const IconYouTube = (p: P) => (
     <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" />
   </svg>
 );
+export const IconX = (p: P) => (
+  <svg className={p.className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z" />
+  </svg>
+);
+export const IconLinkedIn = (p: P) => (
+  <svg className={p.className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zm6 0h2.9v1.7h.1c.4-.8 1.4-1.9 3.1-1.9 3.3 0 3.9 2.2 3.9 5V21h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z" />
+  </svg>
+);
+export const IconPinterest = (p: P) => (
+  <svg className={p.className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.2-2.7-2.2-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2 1-.9 2.2-1.4 2.9A10 10 0 1 0 12 2z" />
+  </svg>
+);
+export const IconMail = (p: P) => (
+  <S {...p}>
+    <rect x="3" y="5" width="18" height="14" rx="1.5" />
+    <path d="M3.5 6l8.5 7 8.5-7" />
+  </S>
+);
+export const IconLifeRing = (p: P) => (
+  <S {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6" />
+  </S>
+);
+export const IconList = (p: P) => (
+  <S {...p}>
+    <path d="M9 6h11M9 12h11M9 18h11" />
+    <circle cx="4.5" cy="6" r="1" fill="currentColor" />
+    <circle cx="4.5" cy="12" r="1" fill="currentColor" />
+    <circle cx="4.5" cy="18" r="1" fill="currentColor" />
+  </S>
+);
+export const IconArrowRight = (p: P) => (
+  <S {...p}>
+    <path d="M4 12h15M13 6l6 6-6 6" />
+  </S>
+);
+export const IconPlusCircle = (p: P) => (
+  <S {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 8v8M8 12h8" />
+  </S>
+);
+export const IconUser = (p: P) => (
+  <S {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5" />
+  </S>
+);
+export const IconQuote = (p: P) => (
+  <svg className={p.className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M4 18v-5.5C4 8.4 6.1 6 9.5 5.2l.7 1.6C8.3 7.5 7.4 8.9 7.3 11H10v7zm10 0v-5.5c0-4.1 2.1-6.5 5.5-7.3l.7 1.6c-1.9.7-2.8 2.1-2.9 4.2H20v7z" />
+  </svg>
+);
 export const IconChat = (p: P) => (
   <S {...p}>
     <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" />

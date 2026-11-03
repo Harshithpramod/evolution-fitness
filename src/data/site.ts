@@ -5,7 +5,12 @@ export const socials = {
   instagram: "https://www.instagram.com/evolutionfitness19/",
   youtube: "https://www.youtube.com/@evolutionfitness19",
   facebook: "https://www.facebook.com/evolutionfitness19/",
+  twitter: "https://twitter.com/Evolutionfit_",
+  linkedin: "https://www.linkedin.com/company/evolution-fitness-kumarswamy-layout/",
+  pinterest: "https://in.pinterest.com/evolutionf2k22/",
 };
+
+export const email = "info@evolutionfitness.in";
 
 // Real Google reviews of Evolution Fitness, KS Layout (Google Maps, 2026).
 export const reviews: { name: string; role: string; stars: number; text: string }[] = [

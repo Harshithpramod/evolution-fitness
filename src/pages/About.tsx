@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import HScroll from "../components/HScroll";
 import PageIntro from "../components/PageIntro";
+import Reviews from "../components/Reviews";
 import { Arrow, CountUp, Reveal } from "../components/ui";
 import { branches } from "../data/branches";
 import { real } from "../data/images";
@@ -76,6 +77,8 @@ export default function About() {
           </div>
         ))}
       </HScroll>
+
+      <Reviews />
 
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 40 }}>

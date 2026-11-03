@@ -1,392 +1,332 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import BMICalculator from "../components/BMICalculator";
+import Carousel from "../components/Carousel";
 import { openEnquiry } from "../components/Enquiry";
-import PlanCards from "../components/PlanCards";
-import Reviews from "../components/Reviews";
-import {
-  IconApple,
-  IconCalendar,
-  IconClock,
-  IconCoach,
-  IconDumbbell,
-  IconFist,
-  IconFlame,
-  IconHeart,
-  IconPin,
-  IconShield,
-  IconUsers,
-} from "../components/icons";
-import { Arrow, CountUp, Reveal, SplitLines, ease } from "../components/ui";
+import { IconArrowRight, IconLifeRing, IconList, IconPlusCircle, IconQuote, IconUser, IconUsers } from "../components/icons";
+import { Arrow, CountUp, Reveal, ease } from "../components/ui";
 import { branches } from "../data/branches";
 import { real } from "../data/images";
-import { services } from "../data/services";
-import { gallery, googleRating } from "../data/site";
+import { gallery, posts, reviews } from "../data/site";
+
+// Home page laid out like the gym's original site (seomantras.in/evolution-fitness), in the navy theme.
 
 const features = [
-  { icon: <IconDumbbell />, t: "Premium Equipment", d: "Free weights, platforms, racks, rigs and cardio machines across two well-kept training floors." },
-  { icon: <IconCoach />, t: "Certified Coaches", d: "Experienced coaches on the floor from 5 AM, with a plan and technique check for every member." },
-  { icon: <IconShield />, t: "Programs for Every Age", d: "From first-timers to Fit at 40 and fighters — every session is scaled to where you are." },
-];
-
-const aboutPoints = [
-  { icon: <IconCoach />, t: "Personal Training", d: "One-to-one coaching with a written plan." },
-  { icon: <IconFlame />, t: "CrossFit & Conditioning", d: "Coached high-intensity classes, every day." },
-  { icon: <IconFist />, t: "Muay Thai", d: "Graded classes, pad work and sparring." },
-  { icon: <IconApple />, t: "Nutrition Guidance", d: "Simple meal plans built around Indian food." },
+  { icon: <IconLifeRing />, t: "Best Fitness Center", d: "Elevate your fitness journey at the premier destination for health and wellness.", bg: "/classic/feature-1.jpg", tone: "accent" },
+  { icon: <IconUsers />, t: "Expert Trainer", d: "Achieve your goals with the guidance of our experienced, certified fitness professionals.", bg: "/classic/feature-2.jpg", tone: "dark" },
+  { icon: <IconList />, t: "Quality Equipments", d: "Train with confidence using our state-of-the-art equipment for an effective and safe workout.", bg: "/classic/feature-3.jpg", tone: "accent" },
 ];
 
 const why = [
-  { icon: <IconDumbbell />, t: "Train With Quality Equipment", d: "Platforms, racks, rigs and cardio machines — maintained daily and laid out so you rarely wait." },
-  { icon: <IconCoach />, t: "Guidance at Every Step", d: "Assessment on day one, a program for your goal and coaches who check your form." },
-  { icon: <IconHeart />, t: "Programs That Fit Your Life", d: "Fat loss, strength, CrossFit, Muay Thai and Fit at 40 — pick one, or mix them." },
-  { icon: <IconClock />, t: "Train on Your Schedule", d: "Open from 5 AM to late evening, Monday to Saturday, with Sunday slots at both branches." },
+  {
+    t: "Diverse Fitness Options:",
+    d: "Whether you're into bodybuilding, CrossFit, martial arts, or general fitness, we offer a comprehensive range of programs and services to cater to a wide variety of fitness goals and preferences.",
+  },
+  {
+    t: "Top-Notch Facilities:",
+    d: "Our fitness center is equipped with high-quality machines and equipment, providing you with a safe, comfortable, and motivating environment to work on your health and wellness.",
+  },
+  {
+    t: "Community and Support:",
+    d: "Join our inclusive fitness community, where you'll find not only professional guidance but also the encouragement and camaraderie of fellow members, making your fitness journey enjoyable and effective.",
+  },
 ];
 
+const counts = [
+  { n: "100", l: ["Happy", "Client"] },
+  { n: "50", l: ["Total", "Equipments"] },
+  { n: "15", l: ["Expert", "Trainers"] },
+  { n: "25", l: ["Awards", "Win"] },
+  { n: "20", l: ["Personal", "Trainers"] },
+  { n: "99", l: ["Customer", "Feedback"] },
+];
+
+const branchRows = [
+  { b: branches[0], img: real.kslStrength, title: "KS Layout Branch", flip: false },
+  { b: branches[1], img: real.knrBuilding, title: "Kanakpura Branch", flip: true },
+];
+
+function Divider() {
+  return (
+    <svg className="ef-divider" viewBox="0 0 100 17" aria-hidden="true">
+      <rect x="0" y="7" width="38" height="3" rx="1.5" />
+      <rect x="62" y="7" width="38" height="3" rx="1.5" />
+      <rect x="40" y="3" width="4" height="11" rx="1" />
+      <rect x="56" y="3" width="4" height="11" rx="1" />
+      <rect x="44" y="7" width="12" height="3" />
+    </svg>
+  );
+}
+
+function Title({ sub, title, light, children }: { sub?: string; title: string; light?: boolean; children?: React.ReactNode }) {
+  return (
+    <div className={`ef-title ${light ? "light" : ""}`}>
+      {sub && <h4>{sub}</h4>}
+      <h2>{title}</h2>
+      <Divider />
+      {children}
+    </div>
+  );
+}
+
+const fmtDate = (d: string) => {
+  const dt = new Date(d);
+  return { day: dt.getDate(), mon: dt.toLocaleString("en-IN", { month: "short" }) };
+};
+
 export default function Home() {
-  const hero = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const [lb, setLb] = useState<number | null>(null);
 
-  const band = useRef<HTMLElement>(null);
-  const { scrollYProgress: bandP } = useScroll({ target: band, offset: ["start end", "end start"] });
-  const bandY = useTransform(bandP, [0, 1], ["-8%", "8%"]);
-
-  const cta = useRef<HTMLElement>(null);
-  const { scrollYProgress: ctaP } = useScroll({ target: cta, offset: ["start end", "end start"] });
-  const ctaY = useTransform(ctaP, [0, 1], ["-8%", "8%"]);
+  useEffect(() => {
+    if (lb === null) return;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLb(null);
+      if (e.key === "ArrowRight") setLb((v) => (v === null ? v : (v + 1) % gallery.length));
+      if (e.key === "ArrowLeft") setLb((v) => (v === null ? v : (v - 1 + gallery.length) % gallery.length));
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [lb]);
 
   return (
-    <>
-      {/* ---------- HERO ---------- */}
-      <section className="hero" ref={hero}>
-        <motion.div className="hero-media" style={{ y: imgY }}>
-          <motion.img
-            src={real.kslStrength}
-            alt="Evolution Fitness KS Layout training floor"
-            initial={{ scale: 1.08 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 2, ease }}
-          />
-        </motion.div>
-        <div className="wrap">
-          <h1 className="hero-title">
-            <SplitLines delay={0.2} lines={["Build Your Strength.", "Evolve Your Life."]} />
-          </h1>
-          <Reveal delay={0.5} y={20}>
-            <p className="lede">
-              Train at Evolution Fitness — two fully equipped branches in Kumaraswamy Layout and on Kanakapura Road, with
-              certified coaches, CrossFit, Muay Thai, fat-loss and strength programs designed to get you real results.
-            </p>
-          </Reveal>
-          <Reveal delay={0.65} y={20}>
-            <div className="hero-actions">
-              <button className="btn btn-primary" onClick={() => openEnquiry()}>
-                Book a Free Trial
-              </button>
-              <Link to="/services" className="btn">
-                Explore Programs
-              </Link>
+    <div className="ef">
+      {/* ---------- BRANCH BANNERS ---------- */}
+      <section className="ef-hero">
+        {branchRows.map(({ b, img, title, flip }, i) => (
+          <div className={`ef-hero-row ${flip ? "flip" : ""}`} key={b.slug}>
+            <Link to={`/branches/${b.slug}`} className="ef-hero-img">
+              <motion.img src={img} alt={`${b.name} branch`} initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease }} />
+              <motion.p
+                className="ef-banner-title ef-branch-name"
+                initial={{ opacity: 0, x: flip ? -30 : 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.9, delay: 0.3 + i * 0.2, ease }}
+              >
+                <strong>{title}</strong>
+              </motion.p>
+            </Link>
+            <div className="ef-hero-panel">
+              <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45 + i * 0.2, ease }}>
+                <p className="ef-banner-title">All-in-one, Full Service Fitness Center</p>
+                <p className="ef-learn">
+                  <Link to={`/branches/${b.slug}`}>Learn More&rArr;</Link>
+                </p>
+                <button className="ef-pill" onClick={() => openEnquiry()}>
+                  Request a Call
+                </button>
+              </motion.div>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        ))}
       </section>
 
-      {/* ---------- FEATURE BOXES ---------- */}
-      <section>
-        <div className="wrap features-wrap">
-          <Reveal className="features">
-            {features.map((f) => (
-              <div className="feature" key={f.t}>
-                <span className="icon">{f.icon}</span>
-                <h3>{f.t}</h3>
-                <p>{f.d}</p>
-              </div>
-            ))}
+      {/* ---------- FEATURE TILES ---------- */}
+      <section className="ef-features">
+        {features.map((f, i) => (
+          <Reveal key={f.t} delay={i * 0.1} y={30} className={`ef-feature ${f.tone}`}>
+            <div className="ef-feature-bg" style={{ backgroundImage: `url(${f.bg})` }} />
+            <div className="ef-feature-body">
+              <span className="ef-feature-icon">{f.icon}</span>
+              <h4>{f.t}</h4>
+              <p>{f.d}</p>
+            </div>
           </Reveal>
-        </div>
+        ))}
       </section>
 
       {/* ---------- ABOUT ---------- */}
-      <section className="section" style={{ paddingTop: 40 }}>
-        <div className="wrap about-grid">
-          <Reveal>
-            <span className="eyebrow">About Us</span>
-            <h2 className="h-lg" style={{ margin: "10px 0 18px" }}>
-              Welcome to Evolution Fitness
-            </h2>
-            <p className="lede" style={{ marginBottom: 28 }}>
-              Evolution Fitness is a coached gym in south Bengaluru built for people who want results, not just a
-              membership card. Both branches run the same system: an assessment on day one, a program matched to your goal,
-              and coaches on the floor through every session — whether you're lifting, losing weight, learning Muay Thai or
-              getting back into shape after 40.
-            </p>
-            <div className="mini-features">
-              {aboutPoints.map((a) => (
-                <div key={a.t} style={{ display: "flex", gap: 14 }}>
-                  <span className="icon">{a.icon}</span>
-                  <div>
-                    <h4>{a.t}</h4>
-                    <p>{a.d}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <Link to="/about" className="btn btn-primary" style={{ marginTop: 16 }}>
-              Read More
-            </Link>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="about-img">
-              <img src={real.kslCardioWall} alt="Cardio zone at Evolution Fitness, KS Layout" loading="lazy" />
-              <div className="badge">
-                <strong>5 AM</strong>
-                <span>Doors open, Mon–Sat</span>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- STATS ---------- */}
-      <section className="stats-band" ref={band}>
-        <motion.img src={real.kslCardioRow} alt="" style={{ y: bandY, scale: 1.2 }} />
-        <div className="wrap">
-          <div className="stats">
-            {[
-              { v: `${googleRating.score}★`, l: "Google Rating" },
-              { v: "02", l: "Branches" },
-              { v: `0${services.length}`, l: "Coached Programs" },
-              { v: `${branches.reduce((n, b) => n + b.trainers.length, 0)}+`, l: "Professional Trainers" },
-            ].map((s) => (
-              <div className="stat" key={s.l}>
-                <strong>
-                  <CountUp value={s.v} />
-                </strong>
-                <span>{s.l}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- PROGRAMS ---------- */}
-      <section className="section" id="programs">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Our Fitness Programs</span>
-              <h2 className="h-lg" style={{ marginTop: 10 }}>
-                Transform Your Body With Expert Coaching & Proven Programs
-              </h2>
-            </div>
-            <div>
-              <p className="lede">
-                Whether your goal is fat loss, muscle, strength, fighting fitness or staying strong after 40, every program
-                comes with a coach, a plan and a way to measure progress. Open any program for the full details, timetable
-                and every exercise we teach.
+      <section className="ef-section ef-white" id="about">
+        <div className="ef-container">
+          <Title sub="About us" title="Evolution Fitness" />
+          <div className="ef-about">
+            <Reveal className="ef-about-text">
+              <p>
+                <strong>Evolution Fitness</strong> At Evolution Fitness, we are committed to transforming lives through fitness.
               </p>
-              <span className="underline" />
-            </div>
-          </div>
-          <div className="bento">
-            {services.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 0.06} y={30}>
-                <Link to={`/services/${s.slug}`} className="program-card">
-                  <img src={s.image} alt="" loading="lazy" />
-                  <h3>{s.name}</h3>
-                  <p>{s.summary}</p>
-                  <span className="more">
-                    Learn More <Arrow />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- BRANCHES ---------- */}
-      <section className="section alt" id="branches">
-        <div className="wrap">
-          <div className="section-head center">
-            <span className="eyebrow">Our Branches</span>
-            <h2 className="h-lg">Two Branches. One Standard.</h2>
-            <p className="lede">Same coaching, same programs, same quality — pick the branch closest to you.</p>
-          </div>
-          <div className="branch-cards">
-            {branches.map((b, i) => (
-              <Reveal key={b.slug} delay={i * 0.1}>
-                <article className="branch-card">
-                  <Link to={`/branches/${b.slug}`} className="img">
-                    <img src={b.image} alt={`${b.name} branch`} loading="lazy" />
-                  </Link>
-                  <div className="body">
-                    <span className="eyebrow" style={{ color: "var(--accent)" }}>
-                      {b.navLabel}
-                    </span>
-                    <h3>{b.name}</h3>
-                    <ul className="info-list">
-                      <li>
-                        <IconPin />
-                        {b.address}
-                      </li>
-                      <li>
-                        <IconClock />
-                        Mon–Sat {b.hours.weekdays} · Sun {b.hours.sunday}
-                      </li>
-                      <li>
-                        <IconUsers />
-                        {b.services.map((s) => services.find((x) => x.slug === s)?.short).join(" · ")}
-                      </li>
-                    </ul>
-                    <div className="actions">
-                      <Link to={`/branches/${b.slug}`} className="btn btn-primary">
-                        View Branch
-                      </Link>
-                      <a
-                        className="btn"
-                        href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.mapQuery)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Get Directions
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- MEMBERSHIP BANNER + PRICING ---------- */}
-      <section className="banner center">
-        <div className="bg">
-          <img src={real.kslCardioWall} alt="" loading="lazy" />
-        </div>
-        <div className="wrap inner">
-          <span className="eyebrow">Join Our Fitness Community</span>
-          <h2 className="h-xl">Membership Packages</h2>
-          <p className="lede" style={{ color: "#dfe6f1" }}>
-            Every membership includes full gym access at your home branch, a fitness assessment and coaches on the floor.
-            Longer plans add group programs, nutrition and personal training.
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head center">
-            <span className="eyebrow">Pricing Plan</span>
-            <h2 className="h-lg">Choose the Plan That Suits Your Fitness Journey</h2>
-          </div>
-          <PlanCards />
-        </div>
-      </section>
-
-      {/* ---------- BMI ---------- */}
-      <section className="section alt">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Know Your Numbers</span>
-              <h2 className="h-lg" style={{ marginTop: 10 }}>
-                Check Your BMI
-              </h2>
-            </div>
-            <div>
-              <p className="lede">
-                A quick check against both WHO and Asian-Indian cut-offs. The full calculator, with calorie targets and
-                references, is on our Fat Loss page.
+              <p>
+                Our journey began with a vision to create a welcoming and empowering space for individuals to reach their
+                health and wellness goals. Established on the principles of passion, dedication, and expertise, our facility
+                has become a thriving hub for fitness enthusiasts in the community. We take pride in our state-of-the-art gym,
+                where cutting-edge equipment meets a supportive atmosphere. Whether you're a seasoned athlete or just
+                starting your fitness journey, we provide the resources and guidance you need to succeed.
               </p>
-              <Link to="/services/fat-loss#bmi" className="btn" style={{ marginTop: 18 }}>
-                Full Calculator <Arrow />
+              <Link to="/about" className="ef-grad-btn">
+                Read More
               </Link>
-            </div>
-          </div>
-          <Reveal>
-            <BMICalculator compact />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- GALLERY HIGHLIGHTS ---------- */}
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head center">
-            <span className="eyebrow">Gallery</span>
-            <h2 className="h-lg">Inside Evolution Fitness</h2>
-          </div>
-          <div className="photo-grid">
-            {gallery.slice(0, 6).map((g, i) => (
-              <Reveal key={g.src} delay={i * 0.05} y={24}>
-                <Link to="/gallery" aria-label={g.caption} style={{ display: "block" }} className="photo-grid-item">
-                  <img src={g.src.replace("w=1600", "w=900")} alt={g.caption} loading="lazy" />
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-          <div style={{ textAlign: "center", marginTop: 32 }}>
-            <Link to="/gallery" className="btn">
-              View Full Gallery <Arrow />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- REVIEWS ---------- */}
-      <Reviews />
-
-      {/* ---------- CTA BANNER ---------- */}
-      <section className="banner left" ref={cta}>
-        <motion.div className="bg" style={{ y: ctaY }}>
-          <img src={real.kslStrength} alt="" loading="lazy" />
-        </motion.div>
-        <div className="wrap">
-          <div className="inner">
-            <h2 className="h-xl">Become the Strongest Version of Yourself</h2>
-            <p className="lede" style={{ color: "#dfe6f1" }}>
-              Expert coaching, quality equipment and a community that pushes you forward. Whatever your goal — fat loss,
-              muscle, strength or fighting fitness — we'll help you get there.
-            </p>
-            <div>
-              <button className="btn btn-primary" onClick={() => openEnquiry()}>
-                Start Your Journey
-              </button>
-            </div>
+            </Reveal>
+            <Reveal delay={0.15} className="ef-about-img">
+              <img src={real.kslGroupClass} alt="Group class at Evolution Fitness" loading="lazy" />
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* ---------- WHY CHOOSE US ---------- */}
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head center">
-            <span className="eyebrow">Why Choose Us</span>
-            <h2 className="h-lg">Everything You Need to Reach Your Fitness Goals</h2>
-            <p className="lede">Expert coaching, quality equipment, structured programs and a motivating place to train.</p>
-          </div>
-          <div className="why">
+      <section className="ef-why">
+        <div className="ef-why-img" style={{ backgroundImage: "url(/classic/why.jpg)" }} />
+        <div className="ef-why-panel">
+          <div className="ef-why-inner">
+            <Reveal>
+              <h2>Why Choose Us</h2>
+              <p className="ef-why-lede">
+                We boast a team of certified trainers and instructors with years of experience, ensuring you receive the best
+                guidance and support on your fitness journey.
+              </p>
+            </Reveal>
             {why.map((w, i) => (
-              <Reveal key={w.t} delay={i * 0.06} className="why-card">
-                <span className="icon">{w.icon}</span>
+              <Reveal key={w.t} delay={0.1 + i * 0.1} className="ef-work">
+                <span className="ef-work-icon">
+                  <IconArrowRight />
+                </span>
                 <div>
-                  <h3>{w.t}</h3>
+                  <h4>{w.t}</h4>
                   <p>{w.d}</p>
                 </div>
               </Reveal>
             ))}
           </div>
-          <div style={{ display: "flex", justifyContent: "center", gap: 12, marginTop: 32, flexWrap: "wrap" }}>
-            <Link to="/membership" className="btn">
-              <IconCalendar className="arrow" /> View Membership & Services
-            </Link>
-          </div>
         </div>
       </section>
-    </>
+
+      {/* ---------- GALLERY ---------- */}
+      <section className="ef-section ef-gallery" style={{ backgroundImage: "url(/classic/gallery-bg.jpg)" }}>
+        <div className="ef-container">
+          <Title sub="Gallery" title="Our Gallery View" light />
+          <Carousel autoplay={5000}>
+            {gallery.map((g, i) => (
+              <button className="ef-gallery-item" key={g.src} onClick={() => setLb(i)} aria-label={`Open photo: ${g.caption}`}>
+                <img src={g.src} alt={g.caption} loading="lazy" />
+                <span className="ef-gallery-plus">
+                  <IconPlusCircle />
+                </span>
+              </button>
+            ))}
+          </Carousel>
+        </div>
+      </section>
+
+      {/* ---------- COUNTERS ---------- */}
+      <section className="ef-counts">
+        {counts.map((c, i) => (
+          <div className="ef-count-pair" key={c.n + c.l[0]}>
+            <div className="ef-count">
+              <div className="ef-count-text">
+                <h3>
+                  <CountUp value={c.n} />
+                </h3>
+                <h4>
+                  {c.l[0]}
+                  <br />
+                  {c.l[1]}
+                </h4>
+              </div>
+            </div>
+            <div className="ef-count-img">
+              <img src={`/classic/counter-${i + 1}.jpg`} alt="" loading="lazy" />
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* ---------- CLIENT REVIEWS ---------- */}
+      <section className="ef-section ef-white ef-reviews" id="reviews">
+        <div className="ef-container">
+          <Title title="Our Client Reviews">
+            <p className="ef-title-p">
+              At Evolution Fitness, our clients' feedback speaks volumes about the quality of our services and the impact we
+              make on their fitness and well-being. Join our community and experience the same positive results.
+            </p>
+          </Title>
+          <Carousel autoplay={8000}>
+            {reviews.map((r) => (
+              <article className="ef-testi" key={r.name}>
+                <div className="ef-testi-img">{r.name.charAt(0)}</div>
+                <div className="ef-testi-desc">
+                  <span className="ef-quote">
+                    <IconQuote />
+                  </span>
+                  <p>{r.text}</p>
+                  <h3>{r.name}</h3>
+                  <span className="ef-testi-pos">
+                    <span className="ef-stars">{"★".repeat(r.stars)}</span> Google Review
+                  </span>
+                </div>
+              </article>
+            ))}
+          </Carousel>
+        </div>
+      </section>
+
+      {/* ---------- BLOGS ---------- */}
+      <section className="ef-section ef-white ef-blogs">
+        <div className="ef-container">
+          <Title title="Our Blogs" />
+          <Carousel autoplay={7000}>
+            {posts.map((p) => {
+              const d = fmtDate(p.date);
+              return (
+                <article className="ef-blog" key={p.slug}>
+                  <Link to={`/blog/${p.slug}`} className="ef-blog-img">
+                    <img src={p.image} alt="" loading="lazy" />
+                  </Link>
+                  <div className="ef-blog-meta">
+                    <div className="ef-blog-date">
+                      {d.day} <span>{d.mon}</span>
+                    </div>
+                    <div className="ef-blog-author">
+                      <IconUser /> <span>Admin</span>
+                    </div>
+                  </div>
+                  <h4 className="ef-blog-title">
+                    <Link to={`/blog/${p.slug}`}>{p.title}</Link>
+                  </h4>
+                  <p className="ef-blog-dsc">{p.excerpt}</p>
+                  <div className="ef-blog-btn">
+                    <Link to={`/blog/${p.slug}`}>
+                      Read More <Arrow size={12} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </Carousel>
+        </div>
+      </section>
+
+      {/* gallery lightbox */}
+      <AnimatePresence>
+        {lb !== null && (
+          <motion.div className="lightbox" role="dialog" aria-modal="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLb(null)}>
+            <motion.figure key={lb} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, ease }} onClick={(e) => e.stopPropagation()}>
+              <img src={gallery[lb].src} alt={gallery[lb].caption} />
+              <figcaption>{gallery[lb].caption}</figcaption>
+            </motion.figure>
+            <button
+              className="lb-btn prev"
+              aria-label="Previous photo"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLb((lb - 1 + gallery.length) % gallery.length);
+              }}
+            >
+              ‹
+            </button>
+            <button
+              className="lb-btn next"
+              aria-label="Next photo"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLb((lb + 1) % gallery.length);
+              }}
+            >
+              ›
+            </button>
+            <button className="drawer-close lb-close" aria-label="Close" onClick={() => setLb(null)}>
+              ×
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

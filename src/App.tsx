@@ -13,6 +13,7 @@ import Offers from "./pages/Offers";
 import Gallery from "./pages/Gallery";
 import { BlogIndex, BlogPost } from "./pages/Blog";
 import Enquiry from "./components/Enquiry";
+import { PrivacyPolicy, Terms } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
 function Page({ children }: { children: React.ReactNode }) {
@@ -57,6 +58,8 @@ export default function App() {
           <Route path="/blog/:slug" element={<Page><BlogPost /></Page>} />
           <Route path="/offers" element={<Page><Offers /></Page>} />
           <Route path="/gallery" element={<Page><Gallery /></Page>} />
+          <Route path="/privacy-policy" element={<Page><PrivacyPolicy /></Page>} />
+          <Route path="/terms-and-conditions" element={<Page><Terms /></Page>} />
           <Route path="*" element={<Page><NotFound /></Page>} />
         </Routes>
       </AnimatePresence>
