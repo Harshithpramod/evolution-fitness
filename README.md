@@ -1,0 +1,41 @@
+# Evolution Fitness
+
+React + TypeScript + Vite site for Evolution Fitness (Bengaluru). Navy theme, Framer Motion animations.
+
+```bash
+npm install
+npm run dev      # http://localhost:5180
+npm run build    # production build in dist/
+```
+
+## Logo
+
+The logo lives at `public/logo.png` (background removed from the original). Replace that file to update it everywhere;
+a higher-resolution version (400px+ wide) will look sharper on retina screens.
+
+## Where to edit things
+
+| What | File |
+| --- | --- |
+| Photos (all of them) | `src/data/images.ts`: swap a URL, or put a file in `public/` and use `"/name.jpg"` |
+| Branches: address, hours, timetable, trainers, amenities | `src/data/branches.ts` |
+| Programs: copy, exercises, sample week | `src/data/services.ts` |
+| Muay Thai grades, sparring rules, conditioning | `src/data/services.ts` (bottom) |
+| Membership plans & prices, offers, blog posts, gallery, About values | `src/data/site.ts` |
+| Social links, Google rating, member reviews | `src/data/site.ts` (top) |
+| Nav menu items | `src/components/Nav.tsx` (`links`) |
+| BMI cut-offs & references | `src/components/BMICalculator.tsx`, `bmiReferences` in `services.ts` |
+| Colours & fonts | top of `src/styles.css` |
+
+Branch addresses and opening hours come from public listings. Trainer names, class times, the phone number, plan
+prices (shown as "Price on enquiry" until set), the offers and the Google rating (4.8 / 770+) are **placeholders** or
+unverified, so replace them before going live.
+
+## Routes
+
+- `/`: home
+- `/branches/:slug`: `kumaraswamy-layout` (KS Layout Branch), `kanakapura-road` (Kanakapura Branch)
+- `/services`: Training, all programs
+- `/services/:slug`: `fit-at-40`, `crossfit`, `fat-loss` (BMI calculator at `#bmi`), `muay-thai`, `bodybuilding-strength`
+- `/about`, `/membership`, `/blog`, `/blog/:slug`, `/offers`, `/gallery`
+- Enquire Now opens a form that sends the enquiry to the branch on WhatsApp

@@ -1,0 +1,96 @@
+// Simple line icons (24×24, stroke = currentColor).
+type P = { className?: string };
+const S = ({ children, className }: P & { children: React.ReactNode }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+);
+
+export const IconDumbbell = (p: P) => (
+  <S {...p}>
+    <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+  </S>
+);
+export const IconCoach = (p: P) => (
+  <S {...p}>
+    <circle cx="9" cy="7" r="3.5" />
+    <path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6M16 11l2 2 4-4" />
+  </S>
+);
+export const IconShield = (p: P) => (
+  <S {...p}>
+    <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />
+    <path d="M8.5 12l2.5 2.5 4.5-5" />
+  </S>
+);
+export const IconHeart = (p: P) => (
+  <S {...p}>
+    <path d="M20.4 5.6a5 5 0 0 0-7.1 0L12 6.9l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.3a5 5 0 0 0 0-7.1z" />
+    <path d="M3 12h4l2-3 3 6 2-3h7" />
+  </S>
+);
+export const IconApple = (p: P) => (
+  <S {...p}>
+    <path d="M12 7c-1.5-1.2-5-1.5-6.5 1.5S5 16 7 19s3.5 2 5 1c1.5 1 3 2 5-1s3-7.5 1.5-10.5S13.5 5.8 12 7z" />
+    <path d="M12 7c0-2 1-3.5 3-4" />
+  </S>
+);
+export const IconFist = (p: P) => (
+  <S {...p}>
+    <path d="M7 10V7.5a1.5 1.5 0 0 1 3 0V10M10 9V6.5a1.5 1.5 0 0 1 3 0V9M13 9V7a1.5 1.5 0 0 1 3 0v3" />
+    <path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 0 4H8" />
+  </S>
+);
+export const IconClock = (p: P) => (
+  <S {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </S>
+);
+export const IconFlame = (p: P) => (
+  <S {...p}>
+    <path d="M12 21c-4 0-7-2.8-7-6.6 0-3.4 2.5-5.6 4-8.4.6 2 1.6 3 3 3.5C12 6 13 4 15 3c0 3.5 4 5.8 4 11 0 4-3 7-7 7z" />
+  </S>
+);
+export const IconPin = (p: P) => (
+  <S {...p}>
+    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </S>
+);
+export const IconPhone = (p: P) => (
+  <S {...p}>
+    <path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" />
+  </S>
+);
+export const IconCalendar = (p: P) => (
+  <S {...p}>
+    <rect x="3.5" y="5" width="17" height="15" rx="1.5" />
+    <path d="M3.5 10h17M8 3v4M16 3v4" />
+  </S>
+);
+export const IconUsers = (p: P) => (
+  <S {...p}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2" />
+  </S>
+);
+
+// brand marks (filled)
+export const IconFacebook = (p: P) => (
+  <svg className={p.className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z" />
+  </svg>
+);
+export const IconInstagram = (p: P) => (
+  <svg className={p.className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+  </svg>
+);
+export const IconWhatsApp = (p: P) => (
+  <svg className={p.className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.8 7.8 0 1 1 12 19.7zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z" />
+  </svg>
+);
