@@ -42,6 +42,11 @@ export default function App() {
     }, 300);
     return () => clearTimeout(t);
   }, [location.pathname, location.hash]);
+    useEffect(() => {
+    if (location.hash === "#enquiry") {
+      window.dispatchEvent(new CustomEvent("open-enquiry"));
+    }
+  }, [location.hash]);
 
   return (
     <>
