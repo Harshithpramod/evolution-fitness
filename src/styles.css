@@ -3354,6 +3354,16 @@ input[type="range"]::-moz-range-thumb {
   justify-items: end;
 }
 
+.fc-branch-options {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.fc-branch-label {
+  margin-right: 5px;
+}
+
 .fc-option {
   display: flex;
   align-items: center;

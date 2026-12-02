@@ -27,8 +27,6 @@ export type Branch = {
   trainers: Trainer[];
 };
 
-const PHONE = "+91 96112 90907";
-
 export const branches: Branch[] = [
   {
     slug: "kumaraswamy-layout",
@@ -38,7 +36,7 @@ export const branches: Branch[] = [
     short: "KSL",
     address: "#1833, 3rd & 4th Floor, 14th Cross Rd, 2nd Stage, Kumaraswamy Layout, Bengaluru",
     hours: { weekdays: "05:00 – 23:00", sunday: "Open · reduced slots" },
-    phone: PHONE,
+    phone: "+91 63643 54283",
     mapQuery: "Evolution Fitness, 14th Cross Rd, Kumaraswamy Layout 2nd Stage, Bengaluru",
     coords: "12.9059806,77.5584138",
     floors: "Two floors",
@@ -71,7 +69,7 @@ export const branches: Branch[] = [
     short: "KNR",
     address: "No. 4, 2nd Floor, J.C. Industrial Estate, Kanakapura Road, next to Yelachenahalli Metro, Bengaluru",
     hours: { weekdays: "05:00 – 22:30", sunday: "Open · reduced slots" },
-    phone: PHONE,
+    phone: "+91 96112 90907",
     mapQuery: "Evolution Fitness, J.C. Industrial Estate, Kanakapura Road, Yelachenahalli, Bengaluru",
     coords: "12.8941615,77.5679087",
     floors: "One open floor",
@@ -98,5 +96,7 @@ export const branches: Branch[] = [
 
 export const mapEmbed = (b: Branch) => `https://maps.google.com/maps?q=${b.coords}&z=17&output=embed`;
 export const mapDirections = (b: Branch) => `https://www.google.com/maps/dir/?api=1&destination=${b.coords}`;
+export const whatsappUrl = (b: Branch, message: string) =>
+  `https://wa.me/${b.phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 
 export const getBranch = (slug?: string) => branches.find((b) => b.slug === slug);

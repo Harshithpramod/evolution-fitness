@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { branches } from "../data/branches";
+import { branches, whatsappUrl } from "../data/branches";
 import { services } from "../data/services";
 
 const EVENT = "open-enquiry";
@@ -34,7 +34,7 @@ export function ContactForm({ interest, onSent }: { interest?: string; onSent?: 
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(`https://wa.me/${branch.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(whatsappUrl(branch, text), "_blank", "noopener");
     onSent?.();
   };
 
