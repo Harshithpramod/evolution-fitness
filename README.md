@@ -1,7 +1,5 @@
 # Evolution Fitness
 
-React + TypeScript + Vite site for Evolution Fitness (Bengaluru). Navy theme, Framer Motion animations.
-
 ```bash
 npm install
 npm run dev      # http://localhost:5180
